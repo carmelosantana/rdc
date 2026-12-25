@@ -18,6 +18,8 @@ builds the GitHub release body from the matching `## <version>` section.
 - **macOS: the service no longer hangs at start** when it has to ask the `tailscale` command,
   because the LocalAPI is not readable (an account that is not an administrator, for example).
   `Tailscale.app`'s binary opened the app instead of answering, so rdc never began to listen.
+- **macOS: `rdc service install` over a running service** waits for the old daemon to end. It could
+  fail with "Bootstrap failed: 5: Input/output error" and leave no service running.
 
 ### Changed
 - **macOS: a screenshot without the Screen Recording permission is an error** (`permission`, 503)
