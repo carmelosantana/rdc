@@ -6,7 +6,7 @@
 use crate::proto::{Identity, RdcError, Result};
 use serde::Deserialize;
 use std::net::{IpAddr, SocketAddr};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use tailscale_localapi::LocalApi;
 
@@ -92,7 +92,7 @@ impl Tailscale {
     }
 
     fn cli_ips(&self) -> Option<Vec<IpAddr>> {
-        let out = Command::new(self.cli.as_ref()?).arg("ip").output().ok()?;
+        let out = cli_command(self.cli.as_ref()?).arg("ip").output().ok()?;
         if !out.status.success() {
             return None;
         }
@@ -128,7 +128,7 @@ impl Tailscale {
             .cli
             .as_ref()
             .ok_or_else(|| RdcError::Unauthorized(format!("cannot identify {ip}: no tailscaled access")))?;
-        let out = Command::new(cli)
+        let out = cli_command(cli)
             .args(["whois", "--json", &ip.to_string()])
             .output()
             .map_err(|e| RdcError::Backend(format!("tailscale whois: {e}")))?;
@@ -159,7 +159,7 @@ impl Tailscale {
             names.push(s.self_status.dnsname);
             names.push(s.self_status.hostname);
         } else if let Some(cli) = &self.cli
-            && let Ok(out) = Command::new(cli).args(["status", "--json"]).output()
+            && let Ok(out) = cli_command(cli).args(["status", "--json"]).output()
             && out.status.success()
             && let Ok(v) = serde_json::from_slice::<serde_json::Value>(&out.stdout)
         {
@@ -193,6 +193,14 @@ fn node_short(name: &str, computed: &str) -> String {
         return computed.to_string();
     }
     name.trim_end_matches('.').split('.').next().unwrap_or(name).to_string()
+}
+
+fn cli_command(cli: &Path) -> Command {
+    let mut command = Command::new(cli);
+    // The binary inside Tailscale.app is the app and the CLI in one. Without a terminal, as under
+    // launchd, it takes itself for the app and never answers.
+    command.env("TAILSCALE_BE_CLI", "1");
+    command
 }
 
 fn find_cli() -> Option<PathBuf> {
@@ -262,6 +270,15 @@ fn macos_proof() -> Option<(u16, String)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `Tailscale.app`'s binary opens the app instead of answering when it has no terminal, as
+    /// under launchd. Then `tailscale ip` never returns and the daemon never listens.
+    #[test]
+    fn the_cli_is_told_that_it_is_the_cli() {
+        let command = cli_command(Path::new("/Applications/Tailscale.app/Contents/MacOS/Tailscale"));
+        let be_cli = command.get_envs().find(|(name, _)| *name == "TAILSCALE_BE_CLI");
+        assert_eq!(be_cli.and_then(|(_, value)| value), Some(std::ffi::OsStr::new("1")));
+    }
 
     #[test]
     fn tagged_nodes_do_not_inherit_creator_login() {
