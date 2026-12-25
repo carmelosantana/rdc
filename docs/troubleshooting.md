@@ -29,7 +29,7 @@ which one failed.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| macOS: image is only the wallpaper, `windows` lists 1 entry | Screen Recording not granted to this exact build | [macOS setup](setup-macos.md#things-to-know): re-grant, `tccutil reset`, avoid ad-hoc signing |
+| macOS: screenshots fail with "Screen Recording not granted", `windows` lists 1 entry | Screen Recording not granted to this exact build | [macOS setup](setup-macos.md#things-to-know): re-grant, `tccutil reset`, avoid ad-hoc signing |
 | macOS: screenshots take many seconds | `screencapture` failed and rdc fell back to CoreGraphics | check the daemon log for `screencapture failed`; usually a permission problem |
 | Wayland: `xcap: …` error | no portal backend or screencopy support | install `xdg-desktop-portal-<compositor>`; on GNOME the portal Screenshot dialog may need approving once |
 | black image on X11 | compositor/driver quirk | try `--display primary` |

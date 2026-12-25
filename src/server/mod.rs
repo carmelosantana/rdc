@@ -93,7 +93,7 @@ pub struct ServeOpts {
 
 pub async fn serve(desktop: Arc<dyn Desktop>, ts: Tailscale, opts: ServeOpts) -> Result<()> {
     // On macOS this pops the Screen Recording / Accessibility prompts on the console the first
-    // time; screenshots show only the wallpaper until the user grants and we are restarted.
+    // time; screenshots are refused until the user grants and we are restarted.
     for (name, granted) in crate::permissions::request() {
         if granted {
             tracing::info!("permission {name}: granted");

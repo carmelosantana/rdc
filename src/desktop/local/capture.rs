@@ -175,6 +175,7 @@ fn screencapture_cli(d: &Display) -> Result<RgbaImage> {
 }
 
 pub fn screenshot(displays: &[Display], req: &ScreenshotReq) -> Result<Screenshot> {
+    require_screen_recording(&crate::permissions::check())?;
     if displays.is_empty() {
         return Err(RdcError::Backend("no displays found".into()));
     }
@@ -241,4 +242,32 @@ fn encode(img: RgbaImage, fmt: ImageFormat) -> Result<Vec<u8>> {
     }
     .map_err(|e| RdcError::Backend(format!("encode: {e}")))?;
     Ok(buf.into_inner())
+}
+
+/// macOS answers a capture without Screen Recording with the wallpaper and no windows, which a
+/// caller cannot tell from an empty desktop. Say so instead.
+fn require_screen_recording(permissions: &[(&'static str, bool)]) -> Result<()> {
+    if permissions.contains(&("screen recording", false)) {
+        return Err(RdcError::Permission(
+            "Screen Recording not granted; allow rdc in System Settings > Privacy & Security, then restart it".into(),
+        ));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_capture_without_screen_recording_is_refused_instead_of_blank() {
+        let e = require_screen_recording(&[("screen recording", false), ("accessibility", true)]).unwrap_err();
+        assert!(matches!(&e, RdcError::Permission(m) if m.contains("Screen Recording")), "{e}");
+    }
+
+    #[test]
+    fn other_permissions_and_platforms_without_any_do_not_matter() {
+        assert!(require_screen_recording(&[("screen recording", true), ("accessibility", false)]).is_ok());
+        assert!(require_screen_recording(&[]).is_ok());
+    }
 }

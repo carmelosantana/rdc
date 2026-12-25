@@ -5,6 +5,11 @@ builds the GitHub release body from the matching `## <version>` section.
 
 ## Unreleased
 
+### Changed
+- **macOS: a screenshot without the Screen Recording permission is an error** (`permission`, 503)
+  that names the permission. It used to be a picture of the bare wallpaper with status 200, which
+  an agent cannot tell from an empty desktop.
+
 ## 0.5.0 — 2026-10-07
 
 ### Changed
