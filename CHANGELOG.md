@@ -14,6 +14,11 @@ builds the GitHub release body from the matching `## <version>` section.
 - **`focus` works on X11.** It asks the window manager to activate the window through
   `_NET_ACTIVE_WINDOW` and waits until the window is in front, so input sent next goes to it.
 
+### Fixed
+- **macOS: the service no longer hangs at start** when it has to ask the `tailscale` command,
+  because the LocalAPI is not readable (an account that is not an administrator, for example).
+  `Tailscale.app`'s binary opened the app instead of answering, so rdc never began to listen.
+
 ## 0.5.0 — 2026-10-07
 
 ### Changed
