@@ -5,6 +5,11 @@ builds the GitHub release body from the matching `## <version>` section.
 
 ## Unreleased
 
+### Security
+- Update `serde_json`, `url`, `tokio` and `rmcp` past the RustSec advisories published since 0.5.0:
+  RUSTSEC-2026-0386, -0457, -0461, -0462, -0592, -0649, -0650 and -0659. The `rmcp` ones are in its
+  HTTP transports, which rdc does not build.
+
 ### Added
 - **`focus` works on X11.** It asks the window manager to activate the window through
   `_NET_ACTIVE_WINDOW` and waits until the window is in front, so input sent next goes to it.
