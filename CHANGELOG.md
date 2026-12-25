@@ -19,6 +19,11 @@ builds the GitHub release body from the matching `## <version>` section.
   because the LocalAPI is not readable (an account that is not an administrator, for example).
   `Tailscale.app`'s binary opened the app instead of answering, so rdc never began to listen.
 
+### Changed
+- **macOS: a screenshot without the Screen Recording permission is an error** (`permission`, 503)
+  that names the permission. It used to be a picture of the bare wallpaper with status 200, which
+  an agent cannot tell from an empty desktop.
+
 ## 0.5.0 — 2026-10-07
 
 ### Changed

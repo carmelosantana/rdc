@@ -97,7 +97,7 @@ Because the certificate is unchanged, the permissions carry over. No prompts.
 ## Things to know
 
 - **Monthly re-consent.** Since macOS 15, the system periodically asks you to re-confirm Screen
-  Recording for every app that uses it. When that happens screenshots show only the wallpaper;
+  Recording for every app that uses it. When that happens screenshots fail with a `permission` error;
   `rdc doctor` reports the permission missing and the daemon log says so on restart. Click the
   prompt once and restart the daemon.
 - **Stuck grants.** If Settings shows `rdc` enabled but the daemon still reports "NOT granted",

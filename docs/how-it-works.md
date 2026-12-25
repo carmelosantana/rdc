@@ -303,6 +303,6 @@ Read it on the daemon machine with `rdc audit -n 50`, or `--json` for the raw li
 - The agent never handles a password or a tailnet key. It receives images and returns pixel
   coordinates.
 - macOS asks again for Screen Recording about once a month. Until someone approves the prompt,
-  screenshots show only the wallpaper. `rdc doctor` reports the missing permission.
+  screenshots fail with `permission`. `rdc doctor` reports the missing permission.
 
 Full threat model: [Security](security.md).
