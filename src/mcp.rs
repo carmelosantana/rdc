@@ -10,7 +10,7 @@ use base64::Engine;
 use rmcp::{
     ErrorData, ServerHandler,
     handler::server::wrapper::Parameters,
-    model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerInfo},
+    model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig},
     tool, tool_handler, tool_router,
 };
 use schemars::JsonSchema;
@@ -347,8 +347,8 @@ impl RdcServer {
 
 #[tool_handler]
 impl ServerHandler for RdcServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new("rdc", env!("CARGO_PKG_VERSION")))
             .with_instructions(format!(
                 "You control the desktop of `{}` through rdc. Take a screenshot first, read the \

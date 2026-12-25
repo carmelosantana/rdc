@@ -5,6 +5,11 @@ builds the GitHub release body from the matching `## <version>` section.
 
 ## Unreleased
 
+### Security
+- Update `serde_json`, `url`, `tokio` and `rmcp` past the RustSec advisories published since 0.5.0:
+  RUSTSEC-2026-0386, -0457, -0461, -0462, -0592, -0649, -0650 and -0659. The `rmcp` ones are in its
+  HTTP transports, which rdc does not build.
+
 ## 0.5.0 — 2026-10-07
 
 ### Changed
