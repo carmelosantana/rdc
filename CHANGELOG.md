@@ -5,6 +5,10 @@ builds the GitHub release body from the matching `## <version>` section.
 
 ## Unreleased
 
+### Fixed
+- **macOS: `rdc service install` over a running service** waits for the old daemon to end. It could
+  fail with "Bootstrap failed: 5: Input/output error" and leave no service running.
+
 ## 0.5.0 — 2026-10-07
 
 ### Changed
