@@ -37,6 +37,7 @@ libc = "0.2"
 enigo = { version = "0.6", default-features = false, features = ["wayland", "x11rb"] }
 arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
 tailscale-localapi = "0.6"
+x11rb = { version = "0.13", default-features = false }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 enigo = { version = "0.6", default-features = false }

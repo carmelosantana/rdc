@@ -11,7 +11,7 @@ should work but are untested; please report what you find.
 |---|---|---|
 | Screen capture | `org.freedesktop.portal.Screenshot` via xdg-desktop-portal, falling back to `wlr-screencopy` | GNOME, KDE, Hyprland, sway, river… |
 | Mouse and keyboard | `wlr-virtual-pointer` + `zwp-virtual-keyboard` protocols | wlroots compositors (Hyprland, sway, river, labwc…) |
-| Window list and focus | `hyprctl` when `HYPRLAND_INSTANCE_SIGNATURE` is set | Hyprland only |
+| Window list and focus | `hyprctl` when `HYPRLAND_INSTANCE_SIGNATURE` is set | Hyprland only (X11: [below](#x11)) |
 | Clipboard | `wlr-data-control` | wlroots compositors and KDE |
 
 GNOME and KDE do not implement the wlr virtual input protocols, so on those desktops **rdc can
@@ -35,8 +35,8 @@ Runtime: a portal backend for your compositor (`xdg-desktop-portal-hyprland`,
 
 ## X11
 
-Capture and input go through xcb/x11rb. Window focus uses the generic xcap window list (no
-`_NET_ACTIVE_WINDOW` focus yet, so `focus` is unsupported on X11 for now).
+Capture and input go through xcb/x11rb. The window list comes from xcap, and `focus` asks the
+window manager to activate the window (`_NET_ACTIVE_WINDOW`), then waits until it is in front.
 
 ## Running
 

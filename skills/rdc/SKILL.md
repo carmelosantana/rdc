@@ -113,7 +113,7 @@ retrying. Coordinates are physical pixels. Details: `docs/setup-windows.md`.
 
 Capture via portal Screenshot or wlr-screencopy, input via wlr virtual pointer/keyboard,
 window list and focus via `hyprctl`. On GNOME and KDE only screenshots work today (no synthetic
-input); X11 via xcap.
+input). On X11: capture and window list via xcap, focus via the window manager.
 
 ## Troubleshooting
 

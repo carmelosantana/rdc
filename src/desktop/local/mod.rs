@@ -9,6 +9,8 @@ mod win_hypr;
 mod win_mac;
 #[cfg(target_os = "windows")]
 mod win_windows;
+#[cfg(target_os = "linux")]
+mod win_x11;
 #[cfg(target_os = "windows")]
 pub use win_windows::set_dpi_aware;
 
@@ -39,6 +41,7 @@ impl LocalDesktop {
         #[cfg(target_os = "linux")]
         v.push(match &self.hypr {
             Some(_) => "windows: hyprctl (Hyprland detected)".into(),
+            None if win_x11::is_session() => "windows: xcap list + _NET_ACTIVE_WINDOW focus".into(),
             None => "windows: xcap generic (no Hyprland)".into(),
         });
         #[cfg(target_os = "macos")]
@@ -124,7 +127,12 @@ impl Desktop for LocalDesktop {
             if let Some(h) = &self.hypr {
                 return h.focus(&w);
             }
-            Err(RdcError::Unsupported("window focus without Hyprland".into()))
+            if !win_x11::is_session() {
+                return Err(RdcError::Unsupported("window focus on Wayland without Hyprland".into()));
+            }
+            tokio::task::spawn_blocking(move || win_x11::focus(&w))
+                .await
+                .map_err(|e| RdcError::Backend(format!("focus task failed: {e}")))?
         }
         #[cfg(target_os = "macos")]
         {

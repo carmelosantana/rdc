@@ -94,7 +94,7 @@ refused before any modifier is pressed. A drag always releases the button even i
 | | Capture | Input | Windows / focus | Service |
 |---|---|---|---|---|
 | Linux Wayland | xcap: portal Screenshot → wlr-screencopy | enigo `wayland` | `hyprctl` on Hyprland; xcap list elsewhere | systemd --user |
-| Linux X11 | xcap (xcb) | enigo `x11rb` | xcap list | systemd --user |
+| Linux X11 | xcap (xcb) | enigo `x11rb` | xcap list, `_NET_ACTIVE_WINDOW` | systemd --user |
 | macOS | `screencapture` CLI (fast), xcap CoreGraphics fallback | enigo (CGEvent) | xcap list, `NSRunningApplication.activate` | LaunchAgent, signed `.app` |
 | Windows | xcap (GDI/WGC) | `SendInput` over the virtual desktop | xcap list, `SetForegroundWindow` | elevated Task Scheduler logon task |
 
